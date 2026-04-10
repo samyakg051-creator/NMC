@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AERO-SHADE | Smart Solar Canopy Dashboard — NMC Nagpur</title>
+  <meta name="description" content="Real-time monitoring dashboard for AERO-SHADE, Nagpur's Smart Cooling Canopy with solar energy, EV charging, IoT sensors, and environmental analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+          <path d="M10 20 Q20 8 30 20" stroke="url(#logoGrad)" stroke-width="2.5" fill="none"/>
+          <path d="M8 24 L32 24" stroke="url(#logoGrad)" stroke-width="2"/>
+          <path d="M20 24 L20 32" stroke="url(#logoGrad)" stroke-width="2"/>
+          <circle cx="20" cy="14" r="3" fill="url(#logoGrad)"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">AERO-SHADE</span>
+        <span class="logo-sub">NMC Nagpur</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#overview" class="nav-link active" id="nav-overview" onclick="showSection('overview', this)">
+        <span class="nav-icon">⚡</span><span>Overview</span>
+      </a></li>
+      <li><a href="#energy" class="nav-link" id="nav-energy" onclick="showSection('energy', this)">
+        <span class="nav-icon">☀️</span><span>Solar Energy</span>
+      </a></li>
+      <li><a href="#environment" class="nav-link" id="nav-environment" onclick="showSection('environment', this)">
+        <span class="nav-icon">🌿</span><span>Environment</span>
+      </a></li>
+      <li><a href="#ev" class="nav-link" id="nav-ev" onclick="showSection('ev', this)">
+        <span class="nav-icon">🔋</span><span>EV Charging</span>
+      </a></li>
+      <li><a href="#iot" class="nav-link" id="nav-iot" onclick="showSection('iot', this)">
+        <span class="nav-icon">📡</span><span>IoT Sensors</span>
+      </a></li>
+      <li><a href="#design" class="nav-link" id="nav-design" onclick="showSection('design', this)">
+        <span class="nav-icon">🏗️</span><span>Design Specs</span>
+      </a></li>
+    </ul>
+
+    <div class="sidebar-status">
+      <div class="status-dot"></div>
+      <span>System Online</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">System Overview</h1>
+        <span class="breadcrumb">AERO-SHADE › Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>LIVE</span>
+        </div>
+        <div class="time-display" id="timeDisplay"></div>
+        <div class="location-badge">📍 Nagpur, MH</div>
+        <a href="mailto:samyakg051@gmail.com?subject=Partnership%20Enquiry%20%E2%80%94%20AERO-SHADE%20NMC%20Nagpur&body=Hello%20AERO-SHADE%20Team%2C%0A%0AI%20am%20interested%20in%20partnering%20with%20the%20AERO-SHADE%20Smart%20Solar%20Canopy%20project.%0A%0APlease%20get%20in%20touch%20at%20your%20earliest%20convenience.%0A%0ARegards%2C" 
+           class="partner-btn" id="partnerBtn" title="Email us to explore partnership opportunities">
+          🤝 Partner with Us
+        </a>
+      </div>
+    </header>
+
+    <!-- ======= OVERVIEW SECTION ======= -->
+    <section class="section active" id="section-overview">
+      <!-- Hero KPI Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card solar" id="kpi-solar">
+          <div class="kpi-icon">☀️</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Solar Output</span>
+            <span class="kpi-value" id="solarOutput">48.6 kW</span>
+            <span class="kpi-trend up">↑ 12% today</span>
+          </div>
+          <div class="kpi-ring">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke="rgba(245,158,11,0.2)" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#f59e0b" stroke-width="5" fill="none" stroke-dasharray="110 40" stroke-dashoffset="15" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card temp" id="kpi-temp">
+          <div class="kpi-icon">🌡️</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Canopy Cooling</span>
+            <span class="kpi-value" id="coolingVal">−8°C</span>
+            <span class="kpi-trend up">↑ Optimal</span>
+          </div>
+          <div class="kpi-ring">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke="rgba(59,130,246,0.2)" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#3b82f6" stroke-width="5" fill="none" stroke-dasharray="90 60" stroke-dashoffset="15" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card ev" id="kpi-ev">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-body">
+            <span class="kpi-label">EVs Charging</span>
+            <span class="kpi-value" id="evCount">12 / 18</span>
+            <span class="kpi-trend">67% capacity</span>
+          </div>
+          <div class="kpi-ring">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke="rgba(16,185,129,0.2)" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#10b981" stroke-width="5" fill="none" stroke-dasharray="100 50" stroke-dashoffset="15" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card rain" id="kpi-rain">
+          <div class="kpi-icon">💧</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Water Harvested</span>
+            <span class="kpi-value" id="waterVal">1,240 L</span>
+            <span class="kpi-trend up">↑ This week</span>
+          </div>
+          <div class="kpi-ring">
+            <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke="rgba(99,102,241,0.2)" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#6366f1" stroke-width="5" fill="none" stroke-dasharray="80 70" stroke-dashoffset="15" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Charts Row -->
+      <div class="charts-row">
+        <!-- Energy Chart -->
+        <div class="chart-card large">
+          <div class="card-header">
+            <h3>Energy Generation — Today</h3>
+            <div class="chart-legend">
+              <span class="leg solar">● Solar</span>
+              <span class="leg grid">● Grid Export</span>
+            </div>
+          </div>
+          <canvas id="energyChart" height="220"></canvas>
+        </div>
+
+        <!-- Air Quality Gauge -->
+        <div class="chart-card medium">
+          <div class="card-header"><h3>Air Quality Index</h3></div>
+          <div class="gauge-wrap">
+            <canvas id="aqiGauge" width="220" height="130"></canvas>
+            <div class="gauge-label">
+              <span class="gauge-val" id="aqiVal">72</span>
+              <span class="gauge-text">Moderate</span>
+            </div>
+          </div>
+          <div class="pollutants-grid">
+            <div class="pollutant"><span class="p-name">PM2.5</span><span class="p-bar"><span class="p-fill" style="width:45%; background:#f59e0b"></span></span><span class="p-val" id="pm25">28 µg</span></div>
+            <div class="pollutant"><span class="p-name">CO₂</span><span class="p-bar"><span class="p-fill" style="width:62%; background:#3b82f6"></span></span><span class="p-val" id="co2">412 ppm</span></div>
+            <div class="pollutant"><span class="p-name">NO₂</span><span class="p-bar"><span class="p-fill" style="width:25%; background:#10b981"></span></span><span class="p-val" id="no2">18 µg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+        <!-- Canopy Map -->
+        <div class="chart-card map-card">
+          <div class="card-header"><h3>Canopy Network — Nagpur</h3></div>
+          <div class="city-map" id="cityMap">
+            <div class="map-bg"></div>
+            <!-- Canopy nodes -->
+            <div class="canopy-node active" style="left:38%;top:35%" title="Site A – Zero Mile">
+              <div class="node-pulse"></div>
+              <div class="node-dot"></div>
+              <div class="node-label">Zero Mile</div>
+            </div>
+            <div class="canopy-node active" style="left:55%;top:28%" title="Site B – Sitabuldi">
+              <div class="node-pulse"></div>
+              <div class="node-dot"></div>
+              <div class="node-label">Sitabuldi</div>
+            </div>
+            <div class="canopy-node warning" style="left:65%;top:50%" title="Site C – Sadar">
+              <div class="node-pulse"></div>
+              <div class="node-dot"></div>
+              <div class="node-label">Sadar</div>
+            </div>
+            <div class="canopy-node active" style="left:30%;top:55%" title="Site D – Dharampeth">
+              <div class="node-pulse"></div>
+              <div class="node-dot"></div>
+              <div class="node-label">Dharampeth</div>
+            </div>
+            <div class="canopy-node offline" style="left:70%;top:68%" title="Site E – Manish Nagar">
+              <div class="node-dot"></div>
+              <div class="node-label">Manish Nagar</div>
+            </div>
+            <div class="canopy-node active" style="left:45%;top:65%" title="Site F – Itwari">
+              <div class="node-pulse"></div>
+              <div class="node-dot"></div>
+              <div class="node-label">Itwari</div>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span class="ml-item active">● Online (4)</span>
+            <span class="ml-item warning">● Alert (1)</span>
+            <span class="ml-item offline">● Offline (1)</span>
+          </div>
+        </div>
+
+        <!-- Features Panel -->
+        <div class="chart-card features-card">
+          <div class="card-header"><h3>System Features</h3></div>
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="feat-icon solar-icon">☀️</div>
+              <div class="feat-body">
+                <span class="feat-title">Bifacial Solar Panels</span>
+                <span class="feat-desc">High-efficiency translucent panels generating 48.6 kW peak</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+            <div class="feature-item">
+              <div class="feat-icon ev-icon">⚡</div>
+              <div class="feat-body">
+                <span class="feat-title">EV Fast-Charging Ports</span>
+                <span class="feat-desc">18 simultaneous DC fast-charge bays</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+            <div class="feature-item">
+              <div class="feat-icon iot-icon">📡</div>
+              <div class="feat-body">
+                <span class="feat-title">IoT + Edge Computing</span>
+                <span class="feat-desc">Air quality, temperature, humidity nodes</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+            <div class="feature-item">
+              <div class="feat-icon oled-icon">📺</div>
+              <div class="feat-body">
+                <span class="feat-title">OLED Advertising Screens</span>
+                <span class="feat-desc">360° curved display pillars for civic info</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+            <div class="feature-item">
+              <div class="feat-icon rain-icon">💧</div>
+              <div class="feat-body">
+                <span class="feat-title">Rainwater Harvesting</span>
+                <span class="feat-desc">Underground tank capacity: 50,000 L</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+            <div class="feature-item">
+              <div class="feat-icon bench-icon">🪑</div>
+              <div class="feat-body">
+                <span class="feat-title">Slegum Benches</span>
+                <span class="feat-desc">Smart seating with USB charging</span>
+              </div>
+              <span class="feat-status on">ON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SOLAR ENERGY SECTION ======= -->
+    <section class="section" id="section-energy">
+      <div class="section-hero">
+        <div class="hero-stats">
+          <div class="h-stat"><span class="h-val" id="totalPower">48.6</span><span class="h-unit">kW</span><span class="h-label">Current Output</span></div>
+          <div class="h-stat"><span class="h-val">312</span><span class="h-unit">kWh</span><span class="h-label">Today Generated</span></div>
+          <div class="h-stat"><span class="h-val">94,800</span><span class="h-unit">kWh</span><span class="h-label">YTD Generation</span></div>
+          <div class="h-stat"><span class="h-val">78</span><span class="h-unit">%</span><span class="h-label">Panel Efficiency</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card large">
+          <div class="card-header"><h3>7-Day Solar Generation (kWh)</h3></div>
+          <canvas id="weeklyChart" height="200"></canvas>
+        </div>
+        <div class="chart-card medium">
+          <div class="card-header"><h3>Energy Distribution</h3></div>
+          <canvas id="energyPie" height="200"></canvas>
+          <div class="pie-legend" id="pieLegend"></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="card-header"><h3>Panel Array Status</h3></div>
+          <div class="panel-grid" id="panelGrid"></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-header"><h3>Monthly Comparison</h3></div>
+          <canvas id="monthlyChart" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ENVIRONMENT SECTION ======= -->
+    <section class="section" id="section-environment">
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--accent:#10b981">
+          <div class="kpi-icon">🌡️</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Ambient Temp</span>
+            <span class="kpi-value" id="ambientTemp">42°C</span>
+            <span class="kpi-trend">Extreme heat day</span>
+          </div>
+        </div>
+        <div class="kpi-card" style="--accent:#3b82f6">
+          <div class="kpi-icon">💧</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Humidity</span>
+            <span class="kpi-value" id="humidity">38%</span>
+            <span class="kpi-trend">Low</span>
+          </div>
+        </div>
+        <div class="kpi-card" style="--accent:#f59e0b">
+          <div class="kpi-icon">💨</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Wind Speed</span>
+            <span class="kpi-value" id="windSpeed">12 km/h</span>
+            <span class="kpi-trend">NW direction</span>
+          </div>
+        </div>
+        <div class="kpi-card" style="--accent:#6366f1">
+          <div class="kpi-icon">☁️</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Cloud Cover</span>
+            <span class="kpi-value" id="cloudCover">15%</span>
+            <span class="kpi-trend">Clear sky</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card large">
+          <div class="card-header"><h3>Temperature Comparison — Under Canopy vs Ambient</h3></div>
+          <canvas id="tempChart" height="200"></canvas>
+        </div>
+        <div class="chart-card medium">
+          <div class="card-header"><h3>Air Quality Breakdown</h3></div>
+          <canvas id="aqiRadar" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card large">
+          <div class="card-header"><h3>CO₂ Reduction Impact</h3></div>
+          <canvas id="co2Chart" height="200"></canvas>
+          <div class="impact-badges">
+            <div class="impact-badge"><span>🌳</span><span>Equivalent to <strong>480 trees</strong> planted</span></div>
+            <div class="impact-badge"><span>🚗</span><span>Offset <strong>62 tonnes</strong> CO₂/year</span></div>
+            <div class="impact-badge"><span>⚡</span><span>Replaced <strong>94,800 kWh</strong> grid power</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= EV CHARGING SECTION ======= -->
+    <section class="section" id="section-ev">
+      <div class="ev-hero">
+        <div class="ev-stat-grid">
+          <div class="ev-stat"><div class="ev-icon-lg">⚡</div><span class="ev-big" id="evActive">12</span><span class="ev-lbl">Active Sessions</span></div>
+          <div class="ev-stat"><div class="ev-icon-lg">🔋</div><span class="ev-big">312</span><span class="ev-lbl">kWh Delivered Today</span></div>
+          <div class="ev-stat"><div class="ev-icon-lg">💰</div><span class="ev-big">₹4,680</span><span class="ev-lbl">Revenue Today</span></div>
+          <div class="ev-stat"><div class="ev-icon-lg">🚗</div><span class="ev-big">89</span><span class="ev-lbl">Vehicles Today</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card large">
+          <div class="card-header"><h3>Charging Bays — Live Status</h3></div>
+          <div class="bay-grid" id="bayGrid"></div>
+        </div>
+        <div class="chart-card medium">
+          <div class="card-header"><h3>Charging Activity (24h)</h3></div>
+          <canvas id="evChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="card-header"><h3>Vehicle Type Distribution</h3></div>
+          <canvas id="vehicleChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="card-header"><h3>Weekly Revenue (₹)</h3></div>
+          <canvas id="revenueChart" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= IoT SENSORS SECTION ======= -->
+    <section class="section" id="section-iot">
+      <div class="iot-grid">
+        <div class="sensor-card" id="sensor-temp">
+          <div class="sensor-header">
+            <span class="sensor-type">🌡️ Temperature</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorTemp">42.3</span>
+            <span class="s-unit">°C</span>
+          </div>
+          <canvas id="tempSparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: TMP-001</span><span>Updated: 2s ago</span></div>
+        </div>
+
+        <div class="sensor-card" id="sensor-hum">
+          <div class="sensor-header">
+            <span class="sensor-type">💧 Humidity</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorHum">38</span>
+            <span class="s-unit">%</span>
+          </div>
+          <canvas id="humSparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: HUM-001</span><span>Updated: 2s ago</span></div>
+        </div>
+
+        <div class="sensor-card" id="sensor-pm">
+          <div class="sensor-header">
+            <span class="sensor-type">🌫️ PM2.5</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorPM">28</span>
+            <span class="s-unit">µg/m³</span>
+          </div>
+          <canvas id="pmSparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: AQ-001</span><span>Updated: 3s ago</span></div>
+        </div>
+
+        <div class="sensor-card" id="sensor-co2">
+          <div class="sensor-header">
+            <span class="sensor-type">💨 CO₂</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorCO2">412</span>
+            <span class="s-unit">ppm</span>
+          </div>
+          <canvas id="co2Sparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: AQ-002</span><span>Updated: 1s ago</span></div>
+        </div>
+
+        <div class="sensor-card" id="sensor-solar">
+          <div class="sensor-header">
+            <span class="sensor-type">☀️ Irradiance</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorSolar">842</span>
+            <span class="s-unit">W/m²</span>
+          </div>
+          <canvas id="solarSparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: SOL-001</span><span>Updated: 1s ago</span></div>
+        </div>
+
+        <div class="sensor-card" id="sensor-wind">
+          <div class="sensor-header">
+            <span class="sensor-type">💨 Wind</span>
+            <span class="sensor-badge online">Online</span>
+          </div>
+          <div class="sensor-reading">
+            <span class="s-val" id="sensorWind">12</span>
+            <span class="s-unit">km/h</span>
+          </div>
+          <canvas id="windSparkline" height="50"></canvas>
+          <div class="sensor-meta"><span>Node: WND-001</span><span>Updated: 4s ago</span></div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card xlarge">
+          <div class="card-header"><h3>All Sensor Readings — Live Feed (Last 60 seconds)</h3></div>
+          <canvas id="sensorFeed" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= DESIGN SPECS SECTION ======= -->
+    <section class="section" id="section-design">
+      <div class="design-grid">
+        <div class="design-card spec-card">
+          <h3>🏗️ Structural Specifications</h3>
+          <table class="spec-table">
+            <tr><td>Height</td><td>6.5 m (canopy top)</td></tr>
+            <tr><td>Span</td><td>12 m × 8 m per unit</td></tr>
+            <tr><td>Number of Units</td><td>6 sites across Nagpur</td></tr>
+            <tr><td>Structure Material</td><td>Galvanized steel + GFRP</td></tr>
+            <tr><td>Front Panel</td><td>Transparent polycarbonate</td></tr>
+            <tr><td>Solar Layer</td><td>Curved bifacial modules</td></tr>
+            <tr><td>Load Capacity</td><td>250 kg/m² (wind + snow)</td></tr>
+            <tr><td>Lifespan</td><td>25 years</td></tr>
+          </table>
+        </div>
+
+        <div class="design-card spec-card">
+          <h3>⚡ Solar System Specs</h3>
+          <table class="spec-table">
+            <tr><td>Panel Type</td><td>Bifacial Monocrystalline</td></tr>
+            <tr><td>Efficiency</td><td>22.4%</td></tr>
+            <tr><td>Peak Power (per unit)</td><td>48.6 kWp</td></tr>
+            <tr><td>Total Installed</td><td>291.6 kWp (6 sites)</td></tr>
+            <tr><td>Annual Generation</td><td>~3,80,000 kWh</td></tr>
+            <tr><td>Inverter</td><td>On-grid string inverter</td></tr>
+            <tr><td>Battery (Back-up)</td><td>100 kWh LiFePO₄ ESS</td></tr>
+            <tr><td>Grid Connection</td><td>MSEDCL 11 kV feeder</td></tr>
+          </table>
+        </div>
+
+        <div class="design-card spec-card">
+          <h3>🔋 EV Charging Specs</h3>
+          <table class="spec-table">
+            <tr><td>Standards</td><td>CCS2, CHAdeMO, Type-2 AC</td></tr>
+            <tr><td>DC Fast Charge</td><td>50 kW per bay</td></tr>
+            <tr><td>AC Slow Charge</td><td>7.4 kW per bay</td></tr>
+            <tr><td>Bays per Unit</td><td>18 (12 DC + 6 AC)</td></tr>
+            <tr><td>Payment</td><td>UPI / RFID / App</td></tr>
+            <tr><td>Session Max Time</td><td>45 min (DC), 4 hr (AC)</td></tr>
+            <tr><td>Revenue Model</td><td>₹12/unit + ₹5 park fee</td></tr>
+            <tr><td>Queue System</td><td>App-based slot booking</td></tr>
+          </table>
+        </div>
+
+        <div class="design-card spec-card">
+          <h3>📡 IoT & Smart Systems</h3>
+          <table class="spec-table">
+            <tr><td>Microcontroller</td><td>ESP32-S3 (edge nodes)</td></tr>
+            <tr><td>Connectivity</td><td>LoRa + 4G LTE + Wi-Fi</td></tr>
+            <tr><td>Sensors</td><td>Temp, Humidity, PM2.5, CO₂, NO₂, UV, Lux, Wind</td></tr>
+            <tr><td>Display</td><td>65" OLED cylindrical pillar</td></tr>
+            <tr><td>Cloud Platform</td><td>AWS IoT Core + Grafana</td></tr>
+            <tr><td>Data Frequency</td><td>Every 5 seconds</td></tr>
+            <tr><td>Alert System</td><td>SMS + App + Siren</td></tr>
+            <tr><td>Security</td><td>TLS 1.3 + AES-256</td></tr>
+          </table>
+        </div>
+
+        <!-- 3D Isometric Design Visualization -->
+        <div class="design-card full-width">
+          <h3>🏗️ Multi-View Design Overview</h3>
+          <div class="design-views">
+            <div class="view-card">
+              <div class="view-label">Front View</div>
+              <div class="canopy-svg-wrap">
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="canopy-svg">
+                  <!-- Ground -->
+                  <rect x="20" y="170" width="260" height="8" fill="#1e293b" rx="2"/>
+                  <!-- Main arch legs -->
+                  <path d="M50 170 Q50 120 80 90 Q150 40 220 90 Q250 120 250 170" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Solar Panel Roof -->
+                  <ellipse cx="150" cy="55" rx="100" ry="28" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+                  <!-- Panel grid lines -->
+                  <line x1="90" y1="45" x2="210" y2="45" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <line x1="90" y1="55" x2="210" y2="55" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <line x1="90" y1="65" x2="210" y2="65" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <line x1="120" y1="32" x2="110" y2="78" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <line x1="150" y1="28" x2="150" y2="82" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <line x1="180" y1="32" x2="190" y2="78" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+                  <!-- Fan -->
+                  <circle cx="150" cy="55" r="8" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" stroke-width="1.5"/>
+                  <line x1="150" y1="47" x2="150" y2="55" stroke="#3b82f6" stroke-width="1.5"/>
+                  <line x1="144" y1="51" x2="150" y2="55" stroke="#3b82f6" stroke-width="1.5"/>
+                  <line x1="156" y1="51" x2="150" y2="55" stroke="#3b82f6" stroke-width="1.5"/>
+                  <!-- OLED Screen pillar left -->
+                  <rect x="52" y="110" width="22" height="55" rx="5" fill="rgba(99,102,241,0.4)" stroke="#6366f1" stroke-width="1.5"/>
+                  <rect x="56" y="115" width="14" height="40" rx="3" fill="rgba(99,102,241,0.2)"/>
+                  <!-- OLED Screen pillar right -->
+                  <rect x="226" y="110" width="22" height="55" rx="5" fill="rgba(99,102,241,0.4)" stroke="#6366f1" stroke-width="1.5"/>
+                  <!-- EV Charger icons -->
+                  <rect x="90" y="152" width="12" height="18" rx="2" fill="rgba(16,185,129,0.4)" stroke="#10b981" stroke-width="1"/>
+                  <rect x="115" y="152" width="12" height="18" rx="2" fill="rgba(16,185,129,0.4)" stroke="#10b981" stroke-width="1"/>
+                  <rect x="178" y="152" width="12" height="18" rx="2" fill="rgba(16,185,129,0.4)" stroke="#10b981" stroke-width="1"/>
+                  <rect x="203" y="152" width="12" height="18" rx="2" fill="rgba(16,185,129,0.4)" stroke="#10b981" stroke-width="1"/>
+                  <!-- Labels -->
+                  <text x="150" y="40" text-anchor="middle" fill="#f59e0b" font-size="8" font-family="Outfit">Solar Panels</text>
+                  <text x="63" y="108" text-anchor="middle" fill="#6366f1" font-size="6" font-family="Outfit">OLED</text>
+                  <text x="96" y="148" text-anchor="middle" fill="#10b981" font-size="6" font-family="Outfit">EV</text>
+                  <text x="184" y="148" text-anchor="middle" fill="#10b981" font-size="6" font-family="Outfit">EV</text>
+                  <!-- Rainwater arrow -->
+                  <path d="M60 170 L60 185 L80 185" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+                  <text x="82" y="189" fill="#3b82f6" font-size="6" font-family="Outfit">Water Tank</text>
+                  <defs>
+                    <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/>
+                    </marker>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <div class="view-card">
+              <div class="view-label">Side View</div>
+              <div class="canopy-svg-wrap">
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="canopy-svg">
+                  <rect x="20" y="170" width="260" height="8" fill="#1e293b" rx="2"/>
+                  <!-- Arch structure -->
+                  <path d="M60 170 Q60 80 150 50 Q240 80 240 170" fill="none" stroke="#10b981" stroke-width="4"/>
+                  <!-- Layered solar roof side view -->
+                  <ellipse cx="150" cy="56" rx="95" ry="18" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2"/>
+                  <ellipse cx="150" cy="64" rx="88" ry="14" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+                  <ellipse cx="150" cy="72" rx="80" ry="11" fill="rgba(245,158,11,0.05)" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+                  <!-- Layer labels -->
+                  <text x="252" y="59" fill="#f59e0b" font-size="7" font-family="Outfit">Top Layer</text>
+                  <text x="252" y="67" fill="#f59e0b" font-size="7" font-family="Outfit">Mid Layer</text>
+                  <text x="252" y="75" fill="#f59e0b" font-size="7" font-family="Outfit">Bot Layer</text>
+                  <!-- Support struts -->
+                  <line x1="150" y1="56" x2="150" y2="170" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3"/>
+                  <line x1="120" y1="58" x2="120" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <line x1="180" y1="58" x2="180" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <!-- X-brace structure -->
+                  <path d="M80 130 L220 130" stroke="#334155" stroke-width="1.5"/>
+                  <path d="M80 150 L220 150" stroke="#334155" stroke-width="1.5"/>
+                  <path d="M80 130 L100 150" stroke="#334155" stroke-width="1"/>
+                  <path d="M140 130 L120 150" stroke="#334155" stroke-width="1"/>
+                  <path d="M160 130 L180 150" stroke="#334155" stroke-width="1"/>
+                  <path d="M200 130 L220 150" stroke="#334155" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="view-card">
+              <div class="view-label">Top View</div>
+              <div class="canopy-svg-wrap">
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" class="canopy-svg">
+                  <!-- Outer boundary -->
+                  <ellipse cx="150" cy="100" rx="130" ry="80" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2"/>
+                  <!-- Solar panel grid -->
+                  <line x1="80" y1="60" x2="220" y2="60" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="70" y1="80" x2="230" y2="80" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="65" y1="100" x2="235" y2="100" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="70" y1="120" x2="230" y2="120" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="80" y1="140" x2="220" y2="140" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="100" y1="28" x2="100" y2="172" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="130" y1="22" x2="130" y2="178" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="150" y1="20" x2="150" y2="180" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="170" y1="22" x2="170" y2="178" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <line x1="200" y1="28" x2="200" y2="172" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+                  <!-- Fan top view -->
+                  <circle cx="150" cy="100" r="20" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2"/>
+                  <circle cx="150" cy="100" r="5" fill="#3b82f6"/>
+                  <line x1="150" y1="80" x2="150" y2="100" stroke="#3b82f6" stroke-width="2"/>
+                  <line x1="130" y1="106" x2="150" y2="100" stroke="#3b82f6" stroke-width="2"/>
+                  <line x1="168" y1="88" x2="150" y2="100" stroke="#3b82f6" stroke-width="2"/>
+                  <!-- IoT Sensor nodes -->
+                  <circle cx="80" cy="60" r="5" fill="#10b981" opacity="0.8"/>
+                  <circle cx="220" cy="60" r="5" fill="#10b981" opacity="0.8"/>
+                  <circle cx="80" cy="140" r="5" fill="#10b981" opacity="0.8"/>
+                  <circle cx="220" cy="140" r="5" fill="#10b981" opacity="0.8"/>
+                  <text x="88" y="58" fill="#10b981" font-size="6" font-family="Outfit">IoT</text>
+                  <text x="224" y="58" fill="#10b981" font-size="6" font-family="Outfit">IoT</text>
+                  <text x="88" y="138" fill="#10b981" font-size="6" font-family="Outfit">IoT</text>
+                  <text x="224" y="138" fill="#10b981" font-size="6" font-family="Outfit">IoT</text>
+                  <!-- Front Panel transparent zone -->
+                  <text x="150" y="192" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="Outfit">Front Panel (Transparent)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
